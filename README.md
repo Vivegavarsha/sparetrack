@@ -171,10 +171,39 @@ Core functionality implemented and manually tested.
 
 Cloud deployment and production security hardening are in progress.
 
+## Application Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Inventory Management
+![Inventory Management](screenshots/inventory.png)
+
+### Student Management
+![Student Management](screenshots/students.png)
+
+### Issue Assets
+![Issue Assets](screenshots/issue-assets.png)
+
+### Return Management
+![Return Management](screenshots/returns.png)
+
+### Overdue Management
+![Overdue Management](screenshots/overdue.png)
+
+### Transaction History
+![Transaction History](screenshots/history.png)
+
+### Student Dashboard
+![Student Dashboard](screenshots/student-dashboard.png)
+
 ## Author
 
 **Vivega Varsha L**
 
 Electronics and Communication Engineering Graduate
 
-Aspiring Java Full-Stack Developer
+Aspiring Full-Stack Developer
