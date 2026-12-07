@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import AdminDashboard from "./pages/AdminDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
-import { setCredentials, clearCredentials } from "./services/api";
+import api, { setCredentials, clearCredentials } from "./services/api";
 import {
   Boxes,
   User,
@@ -35,9 +34,10 @@ function App() {
     e.preventDefault();
     setError("");
     setLoading(true);
+    clearCredentials();
 
     try {
-      const response = await axios.get("/api/auth/me", {
+      const response = await api.get("/auth/me", {
         auth: {
           username: username.trim(),
           password: password,
@@ -47,7 +47,10 @@ function App() {
       setCredentials(username.trim(), password);
       setUser(response.data);
       setPassword("");
+      setShowPassword(false);
     } catch (err) {
+      clearCredentials();
+
       if (err.response?.status === 401) {
         setError("Invalid username or password.");
       } else if (err.response?.status === 403) {

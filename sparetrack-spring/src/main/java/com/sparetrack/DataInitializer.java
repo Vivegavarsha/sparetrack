@@ -31,7 +31,9 @@ public class DataInitializer implements CommandLineRunner {
                 """
                 INSERT INTO users (username, password, role)
                 VALUES (?, ?, ?)
-                ON CONFLICT (username) DO NOTHING
+              ON CONFLICT (username)
+DO UPDATE SET password = EXCLUDED.password
+WHERE users.role = 'ADMIN'
                 """,
                 "admin",
                 encoder.encode(adminPassword),
