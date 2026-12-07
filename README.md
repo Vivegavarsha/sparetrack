@@ -1,4 +1,3 @@
-
 # SpareTrack
 
 ### Laboratory Inventory & Asset Management System
@@ -37,32 +36,32 @@ SpareTrack addresses these challenges through centralized inventory management, 
 
 ## Technology Stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React.js, Vite, JavaScript, CSS |
-| Backend | Java 21, Spring Boot |
-| Database | PostgreSQL, Aiven Cloud |
-| Database Access | Spring JDBC, JdbcTemplate |
-| Security | Spring Security, BCrypt |
-| API | RESTful APIs |
-| Build Tools | Maven, npm |
-| API Testing | Postman |
-| Version Control | Git, GitHub |
+| Layer           | Technologies                    |
+| --------------- | ------------------------------- |
+| Frontend        | React.js, Vite, JavaScript, CSS |
+| Backend         | Java 21, Spring Boot            |
+| Database        | PostgreSQL, Aiven Cloud         |
+| Database Access | Spring JDBC, JdbcTemplate       |
+| Security        | Spring Security, BCrypt         |
+| API             | RESTful APIs                    |
+| Build Tools     | Maven, npm                      |
+| API Testing     | Postman                         |
+| Version Control | Git, GitHub                     |
 
 ## System Architecture
 
 React Frontend
-        |
-        v
+|
+v
 Spring Boot REST APIs
-        |
-        v
+|
+v
 Spring Security & Business Logic
-        |
-        v
+|
+v
 Spring JDBC
-        |
-        v
+|
+v
 PostgreSQL Cloud Database
 
 ## Database Design
@@ -174,30 +173,39 @@ Cloud deployment and production security hardening are in progress.
 ## Application Screenshots
 
 ### Login Page
+
 ![Login Page](screenshots/login.png)
 
 ### Admin Dashboard
+
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
 ### Inventory Management
+
 ![Inventory Management](screenshots/inventory.png)
 
 ### Student Management
+
 ![Student Management](screenshots/students.png)
 
 ### Issue Assets
+
 ![Issue Assets](screenshots/issue-assets.png)
 
 ### Return Management
+
 ![Return Management](screenshots/returns.png)
 
 ### Overdue Management
+
 ![Overdue Management](screenshots/overdue.png)
 
 ### Transaction History
+
 ![Transaction History](screenshots/history.png)
 
 ### Student Dashboard
+
 ![Student Dashboard](screenshots/student-dashboard.png)
 
 ## Author

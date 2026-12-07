@@ -22,6 +22,31 @@ SpareTrack addresses these challenges by digitizing laboratory operations and pr
 
 ---
 
+## 🚀 Live Deployment
+
+SpareTrack is successfully deployed and accessible through the cloud.
+
+| Service                                                          | Platform                  | Status    |
+| ---------------------------------------------------------------- | ------------------------- | --------- |
+| [Live Application](https://sparetrack-frontend.onrender.com)     | Render Static Site        | Live      |
+| [Backend REST API](https://sparetrack-backend-yy3j.onrender.com) | Render Docker Web Service | Live      |
+| PostgreSQL Database                                              | Aiven Cloud               | Connected |
+
+### Deployment Highlights
+
+- Production frontend hosted on Render.
+- Spring Boot backend containerized using Docker.
+- Cloud-hosted PostgreSQL database through Aiven.
+- Environment-based configuration for sensitive credentials.
+- Restricted CORS configuration.
+- Custom-header CSRF mitigation.
+- HTTPS-based API communication.
+- End-to-end functional testing.
+
+> Note: The backend uses a free Render instance. Initial requests after inactivity may take 50–60 seconds or longer.
+
+Authentication is required to access the application dashboards. Login credentials are not publicly shared.
+
 ## Key Features
 
 ### Administrator Portal
@@ -64,47 +89,73 @@ SpareTrack addresses these challenges by digitizing laboratory operations and pr
 
 ## Technology Stack
 
-| Layer             | Technologies                    |
-| ----------------- | ------------------------------- |
-| Frontend          | React.js, Vite                  |
-| Styling           | CSS3, Lucide React              |
-| Backend           | Java 21, Spring Boot            |
-| Database          | PostgreSQL                      |
-| Database Access   | Spring JDBC, JdbcTemplate       |
-| Security          | Spring Security, BCrypt         |
-| API Communication | REST APIs, Axios                |
-| Cloud Database    | Aiven PostgreSQL                |
-| Build Tool        | Maven                           |
-| API Testing       | Postman                         |
-| Version Control   | Git, GitHub                     |
-| Containerization  | Docker (planned for deployment) |
+| Layer                 | Technologies                  |
+| --------------------- | ----------------------------- |
+| Frontend              | React.js, Vite                |
+| Styling               | CSS3, Lucide React            |
+| Backend               | Java 21, Spring Boot          |
+| Database              | PostgreSQL                    |
+| Database Access       | Spring JDBC, JdbcTemplate     |
+| Security              | Spring Security, BCrypt, RBAC |
+| API Communication     | REST APIs, Axios              |
+| Cloud Database        | Aiven PostgreSQL              |
+| Build Tools           | Maven, npm                    |
+| API Testing           | Postman                       |
+| Version Control       | Git, GitHub                   |
+| Containerization      | Docker                        |
+| Container Environment | Docker Desktop, WSL 2         |
+| Backend Hosting       | Render Docker Web Service     |
+| Frontend Hosting      | Render Static Site            |
+| Configuration         | Environment Variables         |
 
 ---
+
+#
 
 ## System Architecture
 
 ```text
-React Frontend
-      |
-      | HTTP / REST APIs
-      v
-Spring Boot Backend
-      |
-      v
-Spring Security
-      |
-      v
-Controller Layer
-      |
-      v
-Repository Layer
-      |
-      v
-Spring JDBC / JdbcTemplate
-      |
-      v
-PostgreSQL Database (Aiven)
+        Administrator / Student
+                  |
+                  v
+          React.js Frontend
+          Render Static Site
+                  |
+                  | HTTPS / REST APIs / Axios
+                  v
+       Spring Boot Backend (Java 21)
+        Docker Container on Render
+                  |
+                  v
+           Spring Security
+      Authentication / Authorization
+        RBAC / CORS / CSRF Mitigation
+                  |
+                  v
+           REST Controllers
+                  |
+                  v
+           Repository Layer
+        Transactional Operations
+                  |
+                  v
+       Spring JDBC / JdbcTemplate
+                  |
+                  | JDBC / SSL
+                  v
+        PostgreSQL Cloud Database
+              Aiven Cloud
 ```
+
+## Architectural Highlights
+
+- Separation of frontend, backend, and database layers.
+- Centralized REST API communication.
+- Role-based endpoint authorization.
+- Transactional inventory allocation and return operations.
+- Environment-driven deployment configuration.
+- Containerized backend for consistent deployment.
+- Independently hosted frontend and backend services.
 
 ---
 
@@ -192,7 +243,7 @@ sparetrack/
 |-- screenshots/
 |-- .gitignore
 |-- README.md
-```
+````
 
 ---
 
